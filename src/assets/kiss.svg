@@ -1,0 +1,21 @@
+<svg width="250" height="180" viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bottom Lip -->
+  <path d="M45 85C20 85 10 115 30 135C50 155 105 165 125 165C145 165 200 155 220 135C240 115 230 85 205 85C180 85 155 105 125 105C95 105 70 85 45 85Z" fill="url(#paint0_linear)"/>
+  <!-- Top Lip -->
+  <path d="M55 75C45 75 35 55 55 35C75 15 110 45 125 45C140 45 175 15 195 35C215 55 205 75 195 75C185 75 155 60 125 60C95 60 65 75 55 75Z" fill="url(#paint1_linear)"/>
+  
+  <!-- Texture Details -->
+  <path d="M70 95C85 100 115 100 130 95" stroke="#7A0000" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <path d="M80 120C95 125 155 125 170 120" stroke="#7A0000" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+
+  <defs>
+    <linearGradient id="paint0_linear" x1="125" y1="85" x2="125" y2="165" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E63946"/>
+      <stop offset="1" stop-color="#9B2226"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear" x1="125" y1="35" x2="125" y2="75" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F94144"/>
+      <stop offset="1" stop-color="#E63946"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@700;900&family=Architects+Daughter&family=Dancing+Script:wght@400;700&display=swap');
+
+:root {
+  --primary: #9b2226;
+  --secondary: #ae2012;
+  --accent: #bb3e03;
+  --bg-color: #f8f9fa;
+  --text-main: #1b1b1b;
+  --text-muted: #555;
+  --gold: #d4af37;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
+
+/* HEADER BRANDING */
+.site-header {
+  position: fixed; top: 0; left: 0; width: 100%; padding: 1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 1000; pointer-events: none;
+}
+.logo-pm {
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.2rem; color: var(--primary);
+  pointer-events: auto; cursor: default; letter-spacing: 2px;
+}
+.header-date {
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--primary);
+  pointer-events: auto; opacity: 0.8;
+}
+
+/* MAIN LANDING */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem;
+  background: radial-gradient(circle at top right, #fff5f5, #f8f9fa);
+  position: relative; z-index: 10;
+}
+
+.hero h1 { 
+  font-family: 'Montserrat', sans-serif; font-weight: 900; 
+  font-size: clamp(1.8rem, 8vw, 4rem); margin-bottom: 2rem; color: var(--primary); 
+  text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.1; padding: 0 10px;
+  animation: fadeIn 1.2s ease forwards; 
+}
+
+.section-next { display: flex; flex-direction: column; align-items: center; gap: 2rem; animation: fadeIn 1.2s ease 0.3s forwards; opacity: 0; width: 100%; }
+.instruction-text { font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--text-muted); padding: 0 1rem; }
+
+.button-group { 
+  display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; 
+  padding: 0 1rem; max-width: 600px;
+}
+
+.btn-click-me {
+  background: var(--primary); color: white; border: none; padding: 1rem 1.8rem; font-size: 0.9rem; font-weight: 600; border-radius: 50px; cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 10px 20px rgba(155, 34, 38, 0.15); text-transform: uppercase; letter-spacing: 1.5px;
+}
+.btn-click-me:hover { transform: translateY(-3px) scale(1.03); background: var(--secondary); }
+
+/* Moving Button Specific */
+.btn-moving { position: fixed; z-index: 100; transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1); background: #f94144; box-shadow: 0 0 20px rgba(249, 65, 68, 0.3); }
+
+/* Polaroid Overlay - MOBILE ADJUSTED */
+.polaroid-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+.polaroid-frame {
+  position: absolute; width: 180px; height: 220px; background: white; padding: 10px 10px 35px 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: throwIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards; opacity: 0;
+}
+.polaroid-frame.dissolving { animation: dissolveAway 1.2s ease-in-out forwards; }
+.polaroid-image { width: 100%; height: 100%; object-fit: cover; background-color: #f0f0f0; }
+
+/* HEART FLIGHT: RIGHT TO LEFT */
+.heart-parent {
+  position: fixed; top: 30%; right: -600px; display: flex; align-items: center; z-index: 30; pointer-events: none;
+  animation: heartFlightDirectionFix 10s linear forwards; transform-style: preserve-3d;
+}
+@keyframes heartFlightDirectionFix {
+  0% { right: -400px; }
+  100% { right: 120%; }
+}
+
+.heart-3d-wrap { position: relative; width: 60px; height: 60px; transform-style: preserve-3d; animation: heartSpin 4s infinite linear, heartPulse 1.5s infinite ease-in-out; }
+.heart-layer { position: absolute; width: 100%; height: 100%; transform: rotate(-45deg); }
+.heart-layer::before, .heart-layer::after { content: ""; position: absolute; width: 100%; height: 100%; background-color: inherit; border-radius: 50%; }
+.heart-layer::before { top: -50%; left: 0; }
+.heart-layer::after { left: 50%; top: 0; }
+.heart-layer-front { transform: translateZ(5px) rotate(-45deg); background: #f94144; }
+.heart-layer-back { transform: translateZ(-5px) rotate(-45deg); background: #9b2226; }
+.heart-layer-mid { transform: translateZ(0) rotate(-45deg); background: #d90429; width: 105%; height: 105%; }
+
+.banner {
+  background: white; padding: 0.8rem 1.5rem; border-radius: 5px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); margin-left: 20px;
+  font-family: 'Pacifico', cursive; font-size: 1.2rem; color: #9b2226; border-left: 8px solid #f94144; animation: bannerWave 3s infinite ease-in-out;
+}
+
+/* KISS & SIGNATURE */
+.kiss-container { position: fixed; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 500; pointer-events: none; width: 100%; }
+.kiss-image { width: clamp(150px, 40vw, 250px); opacity: 0; animation: kissStamp 4s ease-out forwards; }
+.kiss-text {
+  font-family: 'Architects Daughter', cursive; font-size: clamp(1.4rem, 5vw, 2.5rem); color: #9b2226; 
+  margin-top: 20px; white-space: nowrap; animation: signatureAppear 4s ease-out forwards; opacity: 0; font-weight: 700;
+}
+
+/* ROMANTIC LETTER CARDS */
+.letter-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); 
+  display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(8px); padding: 1rem;
+}
+.letter-card { background: white; padding: 2.5rem; border-radius: 15px; max-width: 450px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-bottom: 8px solid var(--primary); }
+
+.letter-card:not(.antique) .letter-content { 
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #9b2226; font-style: italic; margin-bottom: 2rem; line-height: 1.4;
+}
+
+/* PREMIUM "CLOSE WITH LOVE" BUTTON */
+.btn-close-letter { 
+  background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+  color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; cursor: pointer; 
+  transition: 0.3s; box-shadow: 0 5px 15px rgba(155, 34, 38, 0.3);
+  text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;
+}
+.btn-close-letter:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(155, 34, 38, 0.5); }
+
+/* ANTIQUE PAPER */
+.letter-card.antique {
+  background-color: #f1e7d0; background-image: url("https://www.transparenttextures.com/patterns/old-mathematics.png");
+  border: 1px solid #d4c4a1; box-shadow: inset 0 0 100px rgba(101, 67, 33, 0.2), 0 30px 80px rgba(0,0,0,0.5);
+  padding: 3rem 2rem 6rem 2rem; position: relative; overflow: visible;
+}
+.letter-card.antique .letter-content { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #1a0f0a; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+.letter-card.antique .letter-signature { font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: #1a0f0a; font-weight: 700; margin-top: 1.5rem; }
+
+/* WAX SEAL */
+.btn-wax-seal {
+  position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 80px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #d00000, #800000);
+  border: 3px solid var(--gold); box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1rem; color: var(--gold);
+}
+
+/* Animations */
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes throwIn { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0); left: 50%; top: 50%; } 100% { opacity: 1; } }
+@keyframes dissolveAway { 0% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.8; transform: translateY(-20px); filter: blur(10px); } }
+@keyframes kissStamp {
+  0% { transform: scale(3) rotate(20deg); opacity: 0; }
+  10% { transform: scale(1) rotate(-8deg); opacity: 1; }
+  85% { transform: scale(1.05) rotate(-8deg); opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes signatureAppear {
+  0%, 15% { opacity: 0; transform: translateX(-20px); }
+  35% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .logo-pm { font-size: 1rem; }
+  .header-date { font-size: 0.75rem; }
+  .btn-click-me { padding: 0.8rem 1.2rem; font-size: 0.8rem; }
+  .polaroid-frame { width: 140px; height: 180px; padding: 8px 8px 30px 8px; }
+}
